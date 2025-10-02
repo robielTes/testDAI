@@ -6,8 +6,8 @@ import ch.heigvd.ios.text.TextFileReader;
 import java.util.concurrent.Callable;
 import picocli.CommandLine;
 
-@CommandLine.Command(name = "read", description = "Read from a file.")
-public class Read implements Callable<Integer> {
+@CommandLine.Command(name = "encrypt", description = "Encryption the input file using the secret word.")
+public class Decryption implements Callable<Integer> {
   @CommandLine.ParentCommand protected Root parent;
 
   @Override

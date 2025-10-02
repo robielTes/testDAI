@@ -6,8 +6,8 @@ import picocli.CommandLine;
     description = "A small CLI to experiment with Java IOs.",
     version = "1.0.0",
     subcommands = {
-      Read.class,
-      Write.class,
+            Decryption.class,
+            Encryption.class,
     },
     scope = CommandLine.ScopeType.INHERIT,
     mixinStandardHelpOptions = true)

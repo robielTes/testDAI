@@ -6,8 +6,8 @@ import ch.heigvd.ios.text.TextFileWriter;
 import java.util.concurrent.Callable;
 import picocli.CommandLine;
 
-@CommandLine.Command(name = "write", description = "Write to a file.")
-public class Write implements Callable<Integer> {
+@CommandLine.Command(name = "decrypt", description = "Decryption the input file using the secret word.")
+public class Encryption implements Callable<Integer> {
   @CommandLine.ParentCommand protected Root parent;
 
   @CommandLine.Option(
