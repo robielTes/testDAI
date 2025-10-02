@@ -13,8 +13,6 @@ import picocli.CommandLine;
     mixinStandardHelpOptions = true)
 public class Root {
   public enum AvailableInputOutputImplementation {
-    BINARY,
-    BUFFERED_BINARY,
     TEXT,
     BUFFERED_TEXT
   }

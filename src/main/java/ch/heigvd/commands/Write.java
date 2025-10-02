@@ -1,8 +1,6 @@
 package ch.heigvd.commands;
 
 import ch.heigvd.ios.Writable;
-import ch.heigvd.ios.binary.BinaryFileWriter;
-import ch.heigvd.ios.binary.BufferedBinaryFileWriter;
 import ch.heigvd.ios.text.BufferedTextFileWriter;
 import ch.heigvd.ios.text.TextFileWriter;
 import java.util.concurrent.Callable;
@@ -22,9 +20,7 @@ public class Write implements Callable<Integer> {
   public Integer call() {
     Writable writer =
         switch (parent.getImplementation()) {
-          case BINARY -> new BinaryFileWriter();
           case TEXT -> new TextFileWriter();
-          case BUFFERED_BINARY -> new BufferedBinaryFileWriter();
           case BUFFERED_TEXT -> new BufferedTextFileWriter();
         };
 
