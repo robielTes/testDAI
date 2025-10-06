@@ -1,37 +1,45 @@
 package ch.heigvd.commands;
 
+import ch.heigvd.ios.Readable;
 import ch.heigvd.ios.Writable;
+import ch.heigvd.ios.text.BufferedTextFileReader;
 import ch.heigvd.ios.text.BufferedTextFileWriter;
+import ch.heigvd.ios.text.TextFileReader;
 import ch.heigvd.ios.text.TextFileWriter;
 import java.util.concurrent.Callable;
 import picocli.CommandLine;
 
-@CommandLine.Command(name = "decrypt", description = "Decryption the input file using the secret word.")
+@CommandLine.Command(name = "encrypt", description = "Encryption the input file using the secret word.")
 public class Encryption implements Callable<Integer> {
   @CommandLine.ParentCommand protected Root parent;
 
-  @CommandLine.Option(
-      names = {"-s", "--size"},
-      description = "Size in bytes",
-      required = true)
-  protected int sizeInBytes;
+    @CommandLine.Parameters(
+            index = "0",
+            paramLabel = "SECRET",
+            description = "Secret word used for encryption."
+    )
+    private String secret;
 
   @Override
   public Integer call() {
-    Writable writer =
-        switch (parent.getImplementation()) {
+      Readable reader = switch (parent.getImplementation()) {
+          case TEXT -> new TextFileReader();
+          case BUFFERED_TEXT -> new BufferedTextFileReader();
+      };
+      Writable writer = switch (parent.getImplementation()) {
           case TEXT -> new TextFileWriter();
           case BUFFERED_TEXT -> new BufferedTextFileWriter();
-        };
+      };
 
-    System.out.println(
-        "Writing to "
-            + parent.getFilename()
-            + " using "
-            + parent.getImplementation()
-            + " implementation.");
+      System.out.printf(
+              "Encrypting '%s' -> '%s' using %s (secret='%s')%n",
+              parent.getInput(), parent.getOutput(), parent.getImplementation(), secret
+      );
 
-    writer.write(parent.getFilename(), sizeInBytes);
+
+      String data = ""; // TODO
+      String encrypted = data; // TODO:
+      //writer.write();
     return 0;
   }
 }
