@@ -2,6 +2,9 @@ package ch.heigvd.ios.text;
 
 import ch.heigvd.ios.Writable;
 
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+
 /**
  * A class that writes text files. This implementation writes the file using a buffered writer
  * around a file writer. It manages the writer and the buffered writer properly with a
@@ -10,7 +13,18 @@ import ch.heigvd.ios.Writable;
 public class BufferedTextFileWriter implements Writable {
 
   @Override
-  public void write(String filename, int sizeInBytes) {
-    throw new UnsupportedOperationException("Please remove this exception and implement this method.");
+  public void write(String filename, String data) throws IOException {
+
+      Writer writer = new FileWriter(filename, StandardCharsets.UTF_8);
+      BufferedWriter bw = new BufferedWriter(writer);
+
+      System.out.println("bufferedText");
+
+      bw.write(data);
+
+      bw.flush();
+      bw.close();
+
   }
 }
+
