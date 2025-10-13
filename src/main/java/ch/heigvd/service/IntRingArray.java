@@ -1,4 +1,4 @@
-package ch.heigvd.ios;
+package ch.heigvd.service;
 
 public class IntRingArray{
 
