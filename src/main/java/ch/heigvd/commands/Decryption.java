@@ -6,6 +6,8 @@ import ch.heigvd.ios.text.BufferedTextFileReader;
 import ch.heigvd.ios.text.BufferedTextFileWriter;
 import ch.heigvd.ios.text.TextFileReader;
 import ch.heigvd.ios.text.TextFileWriter;
+
+import java.io.IOException;
 import java.util.concurrent.Callable;
 import picocli.CommandLine;
 
@@ -22,7 +24,7 @@ public class Decryption implements Callable<Integer> {
     private String secret;
 
   @Override
-  public Integer call() {
+  public Integer call() throws IOException {
       Readable reader = switch (parent.getImplementation()) {
           case TEXT -> new TextFileReader();
           case BUFFERED_TEXT -> new BufferedTextFileReader();
@@ -37,9 +39,9 @@ public class Decryption implements Callable<Integer> {
               parent.getInput(), parent.getOutput(), parent.getImplementation(), secret
       );
 
-      String data = "";// TODO
+      String data = "milk milk milk milk milk ";// TODO
       String decrypted = data; // TODO
-      //writer.write(parent.getOutput(), decrypted); // TODO
+      writer.write(parent.getOutput(), decrypted);
     return 0;
   }
 }
