@@ -15,15 +15,15 @@ public class BufferedTextFileWriter implements Writable {
   @Override
   public void write(String filename, String data) throws IOException {
 
-      Writer writer = new FileWriter(filename, StandardCharsets.UTF_8);
-      BufferedWriter bw = new BufferedWriter(writer);
-
       System.out.println("bufferedText");
 
-      bw.write(data);
-
-      bw.flush();
-      bw.close();
+      try (Writer writer = new FileWriter(filename, StandardCharsets.UTF_8);
+      BufferedWriter bw = new BufferedWriter(writer)){
+          bw.write(data);
+          bw.flush();
+      } catch (IOException e) {
+          System.err.println("Error: " + e.getMessage());
+      }
 
   }
 }

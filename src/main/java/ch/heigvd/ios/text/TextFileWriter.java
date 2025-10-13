@@ -15,12 +15,25 @@ public class TextFileWriter implements Writable {
   @Override
   public void write(String filename, String data) throws IOException {
 
-      Writer writer = new FileWriter(filename, StandardCharsets.UTF_8);
+      Writer writer = null;
 
       System.out.println("text");
-      writer.write(data);
 
-      writer.close();
+      try {
+          writer = new FileWriter(filename, StandardCharsets.UTF_8);
+
+          writer.write(data);
+      } catch (IOException e) {
+          System.err.println("Error: " + e.getMessage());
+      }finally {
+          if (writer != null) {
+              try {
+                  writer.close();
+              } catch (IOException e) {
+                  System.out.println("Exception in close writer: " + e.getMessage());
+              }
+          }
+      }
   }
 }
 
