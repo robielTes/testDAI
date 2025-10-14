@@ -1,5 +1,5 @@
 # Caesar Cipher with Secret Word
-
+<a id="readme-top"></a>
 The goal of this project is to build a command-line interface (CLI) application in Java that processes files using a custom Caesar cypher variant. The project serves as a practical exercise in Java IO operations, Maven project management, and the Picocli framework for building interactive CLI tools. It also emphasises collaborative development practices through a Git-based workflow to share and maintain code within a team.
 
 For more detail [wiki](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/wiki/Caesar-Cipher-with-Secret-Word#description).
