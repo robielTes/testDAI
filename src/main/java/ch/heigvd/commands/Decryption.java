@@ -9,6 +9,8 @@ import ch.heigvd.ios.text.TextFileWriter;
 
 import java.io.IOException;
 import java.util.concurrent.Callable;
+
+import ch.heigvd.service.Crypt;
 import picocli.CommandLine;
 
 @CommandLine.Command(name = "decrypt", description = "Decrypt the input file using the secret word.")
@@ -39,9 +41,10 @@ public class Decryption implements Callable<Integer> {
               parent.getInput(), parent.getOutput(), parent.getImplementation(), secret
       );
 
-      String data = "milk milk milk milk milk ";// TODO
-      String decrypted = data; // TODO
+      String data = reader.read(parent.getInput());
+      String decrypted = Crypt.Crypt(data, secret, true);
       writer.write(parent.getOutput(), decrypted);
     return 0;
   }
 }
+
