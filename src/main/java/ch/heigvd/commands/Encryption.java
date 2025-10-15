@@ -14,7 +14,7 @@ import ch.heigvd.service.Crypt;
 import picocli.CommandLine;
 
 @CommandLine.Command(name = "encrypt", description = "Encryption the input file using the secret word.")
-public class Encryption implements Callable<Integer> {
+public class Encryption extends Decryption implements Callable<Integer> {
   @CommandLine.ParentCommand protected Root parent;
 
     @CommandLine.Parameters(

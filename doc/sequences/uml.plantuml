@@ -1,0 +1,80 @@
+@startuml
+title Encrypt/Decrypt sequence (buffered I/O)
+
+skinparam ParticipantPadding 15
+skinparam BoxPadding 10
+skinparam ArrowColor #555
+skinparam LifeLineStrategy solid
+skinparam sequenceMessageAlign center
+
+actor User
+participant "Main" as Main
+participant "Root" as Root
+participant "Encryption" as Encryption
+participant "Decryption" as Decryption
+box "Input" #DDFFDD
+  participant "Readable\n<<interface>>" as Readable
+  participant "TextFileReader" as TFR
+  participant "BufferedTextFileReader" as BTFR
+end box
+box "Output" #FFEECC
+  participant "Writable\n<<interface>>" as Writable
+  participant "TextFileWriter" as TFW
+  participant "BufferedTextFileWriter" as BTFW
+end box
+participant "Crypt" as Crypt
+participant "IntRingArray" as IRA
+
+== App start ==
+User -> Main : run(args: [encrypt|decrypt, input, output, key])
+Main -> Root : main(args)
+
+alt args[0] == "encrypt"
+  Root -> Encryption : call()
+  note right: Choose input/output implementations\n(Buffered Text Reader/Writer)
+  create BTFR
+  Root -> BTFR : <<create>> (inputPath)\nimplements Readable
+  create BTFW
+  Root -> BTFW : <<create>> (outputPath)\nimplements Writable
+else args[0] == "decrypt"
+  Root -> Decryption : call()
+  note right: Choose input/output implementations\n(Buffered Text Reader/Writer)
+  create BTFR
+  Root -> BTFR : <<create>> (inputPath)\nimplements Readable
+  create BTFW
+  Root -> BTFW : <<create>> (outputPath)\nimplements Writable
+end
+
+== Prepare cipher ==
+Root -> IRA : <<create>>()
+activate IRA
+Root -> IRA : StoreKey(key)
+IRA --> Root : IntRingArray (cycled key)
+deactivate IRA
+
+Root -> Crypt : <<create>>(key, isEncrypt= (args[0]=="encrypt"))
+activate Crypt
+
+== Process stream ==
+loop read buffer until EOF
+  Root -> BTFR : read(chunkPathOrMarker)
+  BTFR --> Root : chunk:String
+
+  Root -> Crypt : Crypt(input=chunk)
+  activate IRA
+  Crypt -> IRA : getValue(i), cycleIndex()
+  deactivate IRA
+  Crypt --> Root : transformedChunk:String
+
+  Root -> BTFW : write(outputPath, transformedChunk)
+end
+
+== Finish ==
+Root --> Main : exitCode(0)
+Main --> User : done (output at path)
+
+destroy BTFR
+destroy BTFW
+deactivate Crypt
+
+@enduml
