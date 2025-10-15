@@ -42,7 +42,7 @@ public class Decryption implements Callable<Integer> {
       );
 
       String data = reader.read(parent.getInput());
-      String decrypted = Crypt.Crypt(data, secret, true);
+      String decrypted = Crypt.Crypt(data, secret, false);
       writer.write(parent.getOutput(), decrypted);
     return 0;
   }
