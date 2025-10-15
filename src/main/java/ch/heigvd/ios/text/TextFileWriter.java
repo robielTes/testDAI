@@ -12,27 +12,23 @@ import java.nio.charset.StandardCharsets;
  */
 public class TextFileWriter implements Writable {
 
+    private static final String DEFAULT_FILENAME = "output.txt";
+
   @Override
   public void write(String filename, String data) throws IOException {
 
-      Writer writer = null;
+      if (filename == null || filename.isBlank()) {
+          filename = DEFAULT_FILENAME;
+      }
 
-      System.out.println("text");
+      if (data == null) {
+          throw new IllegalArgumentException("Data must not be null");
+      }
 
-      try {
-          writer = new FileWriter(filename, StandardCharsets.UTF_8);
-
+      try (Writer writer = new FileWriter(filename, StandardCharsets.UTF_8)) {
           writer.write(data);
       } catch (IOException e) {
-          System.err.println("Error: " + e.getMessage());
-      }finally {
-          if (writer != null) {
-              try {
-                  writer.close();
-              } catch (IOException e) {
-                  System.out.println("Exception in close writer: " + e.getMessage());
-              }
-          }
+          throw new IOException("Failed to write file: " + filename, e);
       }
   }
 }
