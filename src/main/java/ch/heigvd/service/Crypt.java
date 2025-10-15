@@ -8,6 +8,8 @@ public final class Crypt {
     // method -> 1 if encrypt, 0 if decrypt
     public static String Crypt(String target, String keyword, boolean method) {
         if (keyword.equals("")) {
+    private static final int ALPHABET_SIZE = 26;
+
     private Crypt() {
         throw new IllegalStateException("Utility class");
     }
