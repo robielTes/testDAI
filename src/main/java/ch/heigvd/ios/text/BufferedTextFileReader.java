@@ -5,7 +5,10 @@ import ch.heigvd.ios.Readable;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 
-
+/**
+ * A class that read text files using a buffered reader.
+ * This implementation manages the file writer properly with a try with ressources.
+ */
 public class BufferedTextFileReader implements Readable {
 
     /**
@@ -13,10 +16,11 @@ public class BufferedTextFileReader implements Readable {
      * This method use the optimizations provided by buffered reading.
      *
      * @param filename the path to the file to read
+     * @throws IOException If an I/O error occurs during writing.
      * @return the content of the file as a String
      */
     @Override
-    public String read(String filename) {
+    public String read(String filename) throws IOException {
 
         String result = "";
 
@@ -30,8 +34,9 @@ public class BufferedTextFileReader implements Readable {
             br.close();
 
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage() +
-                    ". Please verify the file name and path, or create the file if it does not exist.");
+            // Rethrow IOException with a custom message
+            throw new IOException("Failed to write file: " + filename
+                    + ". Please verify the file name and path, or create the file if it does not exist.", e);
         }
 
     return result;
