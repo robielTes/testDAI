@@ -1,5 +1,10 @@
 package ch.heigvd.commands;
 
+import ch.heigvd.ios.Writable;
+import ch.heigvd.ios.text.BufferedTextFileReader;
+import ch.heigvd.ios.text.BufferedTextFileWriter;
+import ch.heigvd.ios.text.TextFileReader;
+import ch.heigvd.ios.text.TextFileWriter;
 import picocli.CommandLine;
 
 import java.io.File;
@@ -71,5 +76,19 @@ public class Root {
     // Getter for selected I/O implementation
     public AvailableInputOutputImplementation getImplementation() {
         return implementation;
+    }
+
+    public ch.heigvd.ios.Readable createReader() {
+        return switch (implementation) {
+            case TEXT -> new TextFileReader();
+            case BUFFERED_TEXT -> new BufferedTextFileReader();
+        };
+    }
+
+    public Writable createWriter() {
+        return switch (implementation) {
+            case TEXT -> new TextFileWriter();
+            case BUFFERED_TEXT -> new BufferedTextFileWriter();
+        };
     }
 }

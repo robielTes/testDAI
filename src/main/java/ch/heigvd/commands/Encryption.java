@@ -37,14 +37,8 @@ public class Encryption implements Callable<Integer> {
         parent.validateInputs(spec); // Validate input and output files
 
         // Select appropriate reader and writer based on implementation type
-        Readable reader = switch (parent.getImplementation()) {
-            case TEXT -> new TextFileReader();
-            case BUFFERED_TEXT -> new BufferedTextFileReader();
-        };
-        Writable writer = switch (parent.getImplementation()) {
-            case TEXT -> new TextFileWriter();
-            case BUFFERED_TEXT -> new BufferedTextFileWriter();
-        };
+        Readable reader = parent.createReader();
+        Writable writer = parent.createWriter();
 
         String data = reader.read(parent.getInput()); // Read data from input file
         String encrypted = Crypt.Crypt(data, secret, true); // Encrypt the data
