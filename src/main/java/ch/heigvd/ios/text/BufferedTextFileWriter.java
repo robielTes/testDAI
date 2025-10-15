@@ -12,17 +12,24 @@ import java.nio.charset.StandardCharsets;
  */
 public class BufferedTextFileWriter implements Writable {
 
+    private static final String DEFAULT_FILENAME = "output.txt";
+
   @Override
   public void write(String filename, String data) throws IOException {
 
-      System.out.println("bufferedText");
+      if (filename == null || filename.isBlank()) {
+          filename = DEFAULT_FILENAME;
+      }
+
+      if (data == null) {
+          throw new IllegalArgumentException("Data must not be null");
+      }
 
       try (Writer writer = new FileWriter(filename, StandardCharsets.UTF_8);
       BufferedWriter bw = new BufferedWriter(writer)){
           bw.write(data);
-          bw.flush();
       } catch (IOException e) {
-          System.err.println("Error: " + e.getMessage());
+          throw new IOException("Failed to write file: " + filename, e);
       }
 
   }
