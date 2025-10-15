@@ -29,9 +29,9 @@ For more detail [wiki](https://github.com/robielTes/heig-vd-dai-practical-work-1
 
 ## Requirements
 
-    - [Java java 21.0.8-tem](https://adoptium.net/fr/temurin/releases?version=21)
-    - [Maven 3.9.11](https://maven.apache.org/)
-    - [picocli 4.7.6](https://picocli.info/)
+ - [Java java 21.0.8-tem](https://adoptium.net/fr/temurin/releases?version=21)
+- [Maven 3.9.11](https://maven.apache.org/)
+- [picocli 4.7.6](https://picocli.info/)
 
 ## Folder structure
 
