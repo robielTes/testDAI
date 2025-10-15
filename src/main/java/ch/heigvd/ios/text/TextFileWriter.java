@@ -7,33 +7,33 @@ import java.nio.charset.StandardCharsets;
 
 
 /**
- * A class that writes text files. This implementation write the file byte per byte. It manages the
- * file writer properly with a try-catch-finally block.
+ * A simple implementation of Writable that writes text data to a file.
  */
 public class TextFileWriter implements Writable {
 
-  @Override
-  public void write(String filename, String data) throws IOException {
+    private static final String DEFAULT_FILENAME = "output.txt"; // Default output file name
 
-      Writer writer = null;
+    // This method writes data to a file with the specified filename.
+    // @param filename The name of the file to write to.
+    // @param data The data to write to the file.
+    // @throws IOException If an I/O error occurs during writing.
+    @Override
+    public void write(String filename, String data) throws IOException {
 
-      System.out.println("text");
+        if (filename == null || filename.isBlank()) { // Check if filename is null or blank
+            filename = DEFAULT_FILENAME;
+        }
 
-      try {
-          writer = new FileWriter(filename, StandardCharsets.UTF_8);
+        if (data == null) { // Check if data is null
+            throw new IllegalArgumentException("Data must not be null");
+        }
 
-          writer.write(data);
-      } catch (IOException e) {
-          System.err.println("Error: " + e.getMessage());
-      }finally {
-          if (writer != null) {
-              try {
-                  writer.close();
-              } catch (IOException e) {
-                  System.out.println("Exception in close writer: " + e.getMessage());
-              }
-          }
-      }
-  }
+        // Use try-with-resources to ensure the writer is closed properly
+        try (Writer writer = new FileWriter(filename, StandardCharsets.UTF_8)) {
+            writer.write(data);
+        } catch (IOException e) {
+            throw new IOException("Failed to write file: " + filename, e); // Rethrow IOException with a custom message
+        }
+    }
 }
 
