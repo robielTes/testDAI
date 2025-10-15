@@ -2,7 +2,9 @@ package ch.heigvd.service;
 
 import static java.lang.Character.isLowerCase;
 
-
+/**
+ * Java class for String encryption and decryption.
+ */
 public final class Crypt {
 
     private static final int ALPHABET_SIZE = 26;
