@@ -16,7 +16,7 @@ import picocli.CommandLine;
 @CommandLine.Command(name = "encrypt", description = "Encryption the input file using the secret word.")
 public class Encryption implements Callable<Integer> {
 
-  @CommandLine.ParentCommand protected Root parent;
+    @CommandLine.ParentCommand protected Root parent;
 
     @CommandLine.Spec
     private CommandLine.Model.CommandSpec spec;
@@ -28,23 +28,23 @@ public class Encryption implements Callable<Integer> {
     )
     private String secret;
 
-  @Override
-  public Integer call() throws IOException {
+    @Override
+    public Integer call() throws IOException {
 
-      parent.validateInputs(spec);
+        parent.validateInputs(spec);
 
-      Readable reader = switch (parent.getImplementation()) {
-          case TEXT -> new TextFileReader();
-          case BUFFERED_TEXT -> new BufferedTextFileReader();
-      };
-      Writable writer = switch (parent.getImplementation()) {
-          case TEXT -> new TextFileWriter();
-          case BUFFERED_TEXT -> new BufferedTextFileWriter();
-      };
+        Readable reader = switch (parent.getImplementation()) {
+            case TEXT -> new TextFileReader();
+            case BUFFERED_TEXT -> new BufferedTextFileReader();
+        };
+        Writable writer = switch (parent.getImplementation()) {
+            case TEXT -> new TextFileWriter();
+            case BUFFERED_TEXT -> new BufferedTextFileWriter();
+        };
 
-      String data = reader.read(parent.getInput());
-      String encrypted = Crypt.Crypt(data, secret, true);
-      writer.write(parent.getOutput(), encrypted);
-    return 0;
-  }
+        String data = reader.read(parent.getInput());
+        String encrypted = Crypt.Crypt(data, secret, true);
+        writer.write(parent.getOutput(), encrypted);
+        return 0;
+    }
 }
