@@ -9,7 +9,7 @@ public final class Crypt {
 
     /**
      * Private constructor to avoid automatic constructor for
-     * a non instanciated/utility class.
+     * a non instantiated/utility class.
      */
     private Crypt() {
         throw new IllegalStateException("Utility class");
@@ -28,7 +28,7 @@ public final class Crypt {
      */
     public static String Crypt(String target, String secretWord, boolean decrypt) {
         if (secretWord.isEmpty()) {
-            System.out.println("Invalid secretWord! Output content will be unchanged.");
+            System.out.println("Invalid secret word! Content will remain unchanged in output.");
             return target;
         }
 
@@ -37,8 +37,8 @@ public final class Crypt {
         char upperBound; // Alphabetic upper bound for shift
         char lowerBound; // Alphabetic lower bound for shift
 
-        for (int i = 0; i < target.length(); i++) {
-            if (!Character.isAlphabetic(target.charAt(i))) { // Skip special characters
+        for (int i = 0; i < target.length(); i++) { // Loop that parses through target and appends a new String with shifted values
+            if (!Character.isAlphabetic(target.charAt(i))) { // Skips special characters
                 result.append(target.charAt(i));
             } else {
                 char currentChar = (target.charAt(i));
@@ -51,13 +51,13 @@ public final class Crypt {
                     lowerBound = 'A';
                 }
 
-                if (!decrypt) { // encrypt
+                if (!decrypt) { // Encrypting
                     currentChar += (char) key.getData(i);
                     if (currentChar > upperBound) {
                         currentChar -= ALPHABET_SIZE;
                     }
                     result.append(currentChar);
-                } else { // decrypt
+                } else { // Decrypting
                     currentChar -= (char) key.getData(i);
                     if (currentChar < lowerBound) {
                         currentChar += ALPHABET_SIZE;
@@ -80,7 +80,7 @@ public final class Crypt {
     private static IntRingArray StoreKey(String secretWord) {
         IntRingArray key = new IntRingArray(secretWord.length());
         for (int i = 0; i < key.getCapacity(); i++) {
-            int currentKey = secretWord.charAt(i) % ALPHABET_SIZE;
+            int currentKey = secretWord.charAt(i) % ALPHABET_SIZE; // Range reduced from 0 to 25 for convenience
             key.setData(i, currentKey);
         }
         return key;
