@@ -1,0 +1,73 @@
+@startuml
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class BufferedTextFileReader {
+  + read(String): String
+}
+class BufferedTextFileWriter {
+  + write(String, String): void
+}
+class Crypt {
+  - StoreKey(String): IntRingArray
+  + Crypt(String, String, boolean): String
+}
+class Decryption {
+  + call(): Integer
+}
+class Encryption {
+  + call(): Integer
+}
+class IntRingArray {
+  ~ capacity: int
+  + setData(int, int): void
+  - getValue(int): int
+  + getData(int): int
+  - setValue(int, int): void
+  - cycleIndex(int): int
+   first: int
+   capacity: int
+}
+class Main {
+  + main(String[]): void
+}
+interface Readable << interface >> {
+  + read(String): String
+}
+class Root {
+  # implementation: AvailableInputOutputImplementation
+  - output: String
+  - input: String
+   output: String
+   implementation: AvailableInputOutputImplementation
+   input: String
+}
+class TextFileReader {
+  + read(String): String
+}
+class TextFileWriter {
+  + write(String, String): void
+}
+interface Writable << interface >> {
+  + write(String, String): void
+}
+
+BufferedTextFileReader  -[#008200,dashed]-^  Readable
+BufferedTextFileWriter  -[#008200,dashed]-^  Writable
+Crypt                   -[#595959,dashed]->  IntRingArray           : "«create»"
+Decryption              -[#595959,dashed]->  BufferedTextFileReader : "«create»"
+Decryption              -[#595959,dashed]->  BufferedTextFileWriter : "«create»"
+Decryption             "1" *-[#595959,plain]-> "parent\n1" Root
+Decryption              -[#595959,dashed]->  TextFileReader         : "«create»"
+Decryption              -[#595959,dashed]->  TextFileWriter         : "«create»"
+Encryption              -[#595959,dashed]->  BufferedTextFileReader : "«create»"
+Encryption              -[#595959,dashed]->  BufferedTextFileWriter : "«create»"
+Encryption              -[#000082,plain]-^  Decryption
+Encryption             "1" *-[#595959,plain]-> "parent\n1" Root
+Encryption              -[#595959,dashed]->  TextFileReader         : "«create»"
+Encryption              -[#595959,dashed]->  TextFileWriter         : "«create»"
+Main                    -[#595959,dashed]->  Root                   : "«create»"
+TextFileReader          -[#008200,dashed]-^  Readable
+TextFileWriter          -[#008200,dashed]-^  Writable
+@enduml

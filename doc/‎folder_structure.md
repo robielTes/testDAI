@@ -15,7 +15,7 @@
 +---.mvn
 |   ---maven-wrapper.properties
 +---doc
-|   |   ‎folder_structure.md
+|   |   folder_structure.md
 |   +---classes
 |   \---sequences
 +---src

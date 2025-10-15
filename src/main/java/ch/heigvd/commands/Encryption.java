@@ -15,6 +15,7 @@ import picocli.CommandLine;
 
 // Encryption command class for handling encryption requests
 @CommandLine.Command(name = "encrypt", description = "Encryption the input file using the secret word.")
+
 public class Encryption implements Callable<Integer> {
 
     @CommandLine.ParentCommand protected Root parent; // Reference to the parent command
