@@ -95,6 +95,7 @@ java -jar target/practical-work-1-bolomey-reynard-tesfazghi-1.0-SNAPSHOT.jar\
 -m BUFFERED_TEXT \
 decrypt milk
 ```
+__*The subcommands -o and -m are optional.*__
 
 ### Test
 
