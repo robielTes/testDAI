@@ -7,23 +7,38 @@ public final class Crypt {
 
     private static final int ALPHABET_SIZE = 26;
 
+    /**
+     * Private constructor to avoid automatic constructor for
+     * a non instanciated/utility class.
+     */
     private Crypt() {
         throw new IllegalStateException("Utility class");
     }
+
+    /**
+     * Encrypts a target String through a modified Caesar
+     * cipher method. Shifts the values of each char of
+     * the target with the values of a given keyword.
+     *
+     * @param target        the target text
+     * @param secretWord    the encrypting keyword
+     * @param decrypt       false to encrypt, true to decrypt
+     *
+     * @return the resulting String, either encrypted or decrypted
+     */
+    public static String Crypt(String target, String secretWord, boolean decrypt) {
+        if (secretWord.isEmpty()) {
+            System.out.println("Invalid secretWord! Output content will be unchanged.");
             return target;
         }
 
-        IntRingArray key = StoreKey(keyword);
+        IntRingArray key = StoreKey(secretWord);
         StringBuilder result = new StringBuilder();
         char upperBound; // Alphabetic upper bound for shift
         char lowerBound; // Alphabetic lower bound for shift
 
         for (int i = 0; i < target.length(); i++) {
-            if (target.charAt(i) == ' '
-                || target.charAt(i) == '\t'
-                || target.charAt(i) == '\n'
-                || target.charAt(i) == '.'
-                || target.charAt(i) == ',') {
+            if (!Character.isAlphabetic(target.charAt(i))) { // Skip special characters
                 result.append(target.charAt(i));
             } else {
                 char currentChar = (target.charAt(i));
