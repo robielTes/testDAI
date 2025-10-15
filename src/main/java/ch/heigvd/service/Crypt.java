@@ -1,61 +1,88 @@
 package ch.heigvd.service;
 
 import static java.lang.Character.isLowerCase;
-import static java.lang.Character.isUpperCase;
 
-public class Crypt {
+/**
+ * Java class for String encryption and decryption.
+ */
+public final class Crypt {
 
-    // method -> 1 if encrypt, 0 if decrypt
-    public static String Crypt(String target, String keyword, boolean method) {
-        if (keyword.equals("")) {
+    private static final int ALPHABET_SIZE = 26;
+
+    /**
+     * Private constructor to avoid automatic constructor for
+     * a non instantiated/utility class.
+     */
+    private Crypt() {
+        throw new IllegalStateException("Utility class");
+    }
+
+    /**
+     * Encrypts a target String through a modified Caesar
+     * cipher method. Shifts the values of each char of
+     * the target with the values of a given keyword.
+     *
+     * @param target        the target text
+     * @param secretWord    the encrypting keyword
+     * @param decrypt       false to encrypt, true to decrypt
+     *
+     * @return the resulting String, either encrypted or decrypted
+     */
+    public static String Crypt(String target, String secretWord, boolean decrypt) {
+        if (secretWord.isEmpty()) {
+            System.out.println("Invalid secret word! Content will remain unchanged in output.");
             return target;
         }
 
-        IntRingArray key = StoreKey(keyword);
+        IntRingArray key = StoreKey(secretWord);
         StringBuilder result = new StringBuilder();
+        char upperBound; // Alphabetic upper bound for shift
+        char lowerBound; // Alphabetic lower bound for shift
 
-        for (int i = 0; i < target.length(); i++) {
-            if (target.charAt(i) == ' '
-                || target.charAt(i) == '\t'
-                || target.charAt(i) == '\n'
-                || target.charAt(i) == '.'
-                || target.charAt(i) == ',') {
+        for (int i = 0; i < target.length(); i++) { // Loop that parses through target and appends a new String with shifted values
+            if (!Character.isAlphabetic(target.charAt(i))) { // Skips special characters
                 result.append(target.charAt(i));
-            } else if (!method) { // encrypt
-                char currentChar = (char) (target.charAt(i) + key.getData(i));
-                if (isUpperCase(target.charAt(i))) {
-                    if (currentChar > 'Z') {
-                        currentChar -= 26;
-                    }
-                } else if (isLowerCase(target.charAt(i))) {
-                    if (currentChar > 'z') {
-                        currentChar -= 26;
-                    }
+            } else {
+                char currentChar = (target.charAt(i));
+
+                if (isLowerCase(currentChar)) {
+                    upperBound = 'z';
+                    lowerBound = 'a';
+                } else {
+                    upperBound = 'Z';
+                    lowerBound = 'A';
                 }
-                result.append(currentChar);
-            } else if (method) { // decrypt
-                char currentChar = (char) (target.charAt(i) - key.getData(i));
-                if (isUpperCase(target.charAt(i))) {
-                    if (currentChar < 'A') {
-                        currentChar += 26;
+
+                if (!decrypt) { // Encrypting
+                    currentChar += (char) key.getData(i);
+                    if (currentChar > upperBound) {
+                        currentChar -= ALPHABET_SIZE;
                     }
-                } else if (isLowerCase(target.charAt(i))) {
-                    if (currentChar < 'a') {
-                        currentChar += 26;
+                    result.append(currentChar);
+                } else { // Decrypting
+                    currentChar -= (char) key.getData(i);
+                    if (currentChar < lowerBound) {
+                        currentChar += ALPHABET_SIZE;
                     }
+                    result.append(currentChar);
                 }
-                result.append(currentChar);
             }
         }
-
         return result.toString();
     }
 
-    // Stockage des valeurs de shift d'après le mot clé
-    private static IntRingArray StoreKey(String keyword) {
-        IntRingArray key = new IntRingArray(keyword.length());
+    /**
+     * Stores reduced values of a given keyword in a
+     * IntRingArray for looping.
+     * @param secretWord    the encrypting keyword
+     *
+     * @return a IntRingArray containing all the
+     * ASCII values of secretWord in int form
+     */
+    private static IntRingArray StoreKey(String secretWord) {
+        IntRingArray key = new IntRingArray(secretWord.length());
         for (int i = 0; i < key.getCapacity(); i++) {
-            int currentKey = (int) keyword.charAt(i) % 26;
+            int currentKey = secretWord.charAt(i) % ALPHABET_SIZE; // Range reduced from 0 to 25 for convenience
             key.setData(i, currentKey);
         }
         return key;
