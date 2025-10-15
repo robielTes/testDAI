@@ -3,11 +3,14 @@ package ch.heigvd.service;
 import static java.lang.Character.isLowerCase;
 import static java.lang.Character.isUpperCase;
 
-public class Crypt {
+public final class Crypt {
 
     // method -> 1 if encrypt, 0 if decrypt
     public static String Crypt(String target, String keyword, boolean method) {
         if (keyword.equals("")) {
+    private Crypt() {
+        throw new IllegalStateException("Utility class");
+    }
             return target;
         }
 
