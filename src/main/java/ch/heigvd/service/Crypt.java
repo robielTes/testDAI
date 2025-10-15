@@ -1,13 +1,10 @@
 package ch.heigvd.service;
 
 import static java.lang.Character.isLowerCase;
-import static java.lang.Character.isUpperCase;
+
 
 public final class Crypt {
 
-    // method -> 1 if encrypt, 0 if decrypt
-    public static String Crypt(String target, String keyword, boolean method) {
-        if (keyword.equals("")) {
     private static final int ALPHABET_SIZE = 26;
 
     private Crypt() {
@@ -18,6 +15,8 @@ public final class Crypt {
 
         IntRingArray key = StoreKey(keyword);
         StringBuilder result = new StringBuilder();
+        char upperBound; // Alphabetic upper bound for shift
+        char lowerBound; // Alphabetic lower bound for shift
 
         for (int i = 0; i < target.length(); i++) {
             if (target.charAt(i) == ' '
@@ -26,33 +25,32 @@ public final class Crypt {
                 || target.charAt(i) == '.'
                 || target.charAt(i) == ',') {
                 result.append(target.charAt(i));
-            } else if (!method) { // encrypt
-                char currentChar = (char) (target.charAt(i) + key.getData(i));
-                if (isUpperCase(target.charAt(i))) {
-                    if (currentChar > 'Z') {
-                        currentChar -= 26;
-                    }
-                } else if (isLowerCase(target.charAt(i))) {
-                    if (currentChar > 'z') {
-                        currentChar -= 26;
-                    }
+            } else {
+                char currentChar = (target.charAt(i));
+
+                if (isLowerCase(currentChar)) {
+                    upperBound = 'z';
+                    lowerBound = 'a';
+                } else {
+                    upperBound = 'Z';
+                    lowerBound = 'A';
                 }
-                result.append(currentChar);
-            } else if (method) { // decrypt
-                char currentChar = (char) (target.charAt(i) - key.getData(i));
-                if (isUpperCase(target.charAt(i))) {
-                    if (currentChar < 'A') {
-                        currentChar += 26;
+
+                if (!decrypt) { // encrypt
+                    currentChar += (char) key.getData(i);
+                    if (currentChar > upperBound) {
+                        currentChar -= ALPHABET_SIZE;
                     }
-                } else if (isLowerCase(target.charAt(i))) {
-                    if (currentChar < 'a') {
-                        currentChar += 26;
+                    result.append(currentChar);
+                } else { // decrypt
+                    currentChar -= (char) key.getData(i);
+                    if (currentChar < lowerBound) {
+                        currentChar += ALPHABET_SIZE;
                     }
+                    result.append(currentChar);
                 }
-                result.append(currentChar);
             }
         }
-
         return result.toString();
     }
 
