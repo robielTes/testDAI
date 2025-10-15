@@ -17,6 +17,9 @@ import picocli.CommandLine;
 public class Decryption implements Callable<Integer> {
   @CommandLine.ParentCommand protected Root parent;
 
+    @CommandLine.Spec
+    private CommandLine.Model.CommandSpec spec;
+
     @CommandLine.Parameters(
             index = "0",
             paramLabel = "SECRET",
@@ -27,6 +30,10 @@ public class Decryption implements Callable<Integer> {
 
   @Override
   public Integer call() throws IOException {
+
+      // Ensure -i exists, -o defaults to 'output.txt'
+      parent.validateInputs(spec);
+
       Readable reader = switch (parent.getImplementation()) {
           case TEXT -> new TextFileReader();
           case BUFFERED_TEXT -> new BufferedTextFileReader();

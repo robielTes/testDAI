@@ -15,7 +15,11 @@ import picocli.CommandLine;
 
 @CommandLine.Command(name = "encrypt", description = "Encryption the input file using the secret word.")
 public class Encryption implements Callable<Integer> {
+
   @CommandLine.ParentCommand protected Root parent;
+
+    @CommandLine.Spec
+    private CommandLine.Model.CommandSpec spec;
 
     @CommandLine.Parameters(
             index = "0",
@@ -26,6 +30,9 @@ public class Encryption implements Callable<Integer> {
 
   @Override
   public Integer call() throws IOException {
+
+      parent.validateInputs(spec);
+
       Readable reader = switch (parent.getImplementation()) {
           case TEXT -> new TextFileReader();
           case BUFFERED_TEXT -> new BufferedTextFileReader();
@@ -34,11 +41,6 @@ public class Encryption implements Callable<Integer> {
           case TEXT -> new TextFileWriter();
           case BUFFERED_TEXT -> new BufferedTextFileWriter();
       };
-
-      System.out.printf(
-              "Encrypting '%s' -> '%s' using %s (secret='%s')%n",
-              parent.getInput(), parent.getOutput(), parent.getImplementation(), secret
-      );
 
       String data = reader.read(parent.getInput());
       String encrypted = Crypt.Crypt(data, secret, true);

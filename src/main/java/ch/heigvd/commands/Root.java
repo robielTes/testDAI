@@ -2,6 +2,8 @@ package ch.heigvd.commands;
 
 import picocli.CommandLine;
 
+import java.io.File;
+
 @CommandLine.Command(
     description = "A small CLI project that encrypt & decrypt file Java IOs.",
     version = "1.0.0",
@@ -26,15 +28,34 @@ public class Root {
 
     @CommandLine.Option(
             names = {"-o", "--output"},
-            description = "Path to output file.",
-            required = true)
+            description = "Path to output file. If omitted, defaults to 'output.txt'."
+            )
     private String output;
 
   @CommandLine.Option(
       names = {"-m", "--implementation"},
-      description = "The implementation to use (possible values: ${COMPLETION-CANDIDATES}).",
-      required = true)
+      description = "I/O implementation to use (default: ${DEFAULT-VALUE}, options: ${COMPLETION-CANDIDATES}).",
+      defaultValue = "TEXT")
   protected AvailableInputOutputImplementation implementation;
+
+    public void validateInputs(CommandLine.Model.CommandSpec spec) {
+        File inputFile = new File(input);
+
+        if (!inputFile.exists()) {
+            throw new CommandLine.ExecutionException(spec.commandLine(),
+                    "Input file does not exist: " + input);
+        }
+
+        if (inputFile.isDirectory()) {
+            throw new CommandLine.ExecutionException(spec.commandLine(),
+                    "Input path is a directory, expected a file: " + input);
+        }
+
+        if (input.equals(output)) {
+            throw new CommandLine.ExecutionException(spec.commandLine(),
+                    "Input and output paths must be different files.");
+        }
+    }
 
     public String getInput() { return input; }
     public String getOutput() { return output; }
