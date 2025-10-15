@@ -69,11 +69,18 @@ public final class Crypt {
         return result.toString();
     }
 
-    // Stockage des valeurs de shift d'après le mot clé
-    private static IntRingArray StoreKey(String keyword) {
-        IntRingArray key = new IntRingArray(keyword.length());
+    /**
+     * Stores reduced values of a given keyword in a
+     * IntRingArray for looping.
+     * @param secretWord    the encrypting keyword
+     *
+     * @return a IntRingArray containing all the
+     * ASCII values of secretWord in int form
+     */
+    private static IntRingArray StoreKey(String secretWord) {
+        IntRingArray key = new IntRingArray(secretWord.length());
         for (int i = 0; i < key.getCapacity(); i++) {
-            int currentKey = (int) keyword.charAt(i) % 26;
+            int currentKey = secretWord.charAt(i) % ALPHABET_SIZE;
             key.setData(i, currentKey);
         }
         return key;
