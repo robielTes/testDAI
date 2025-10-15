@@ -1,3 +1,12 @@
+![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=java&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apache-maven&logoColor=white)
+![Picocli](https://img.shields.io/badge/Picocli-4A90E2?style=flat-square&logo=java&logoColor=white)
+
+[![License](https://img.shields.io/github/license/heig-vd-dai-course/heig-vd-dai-course)](./LICENSE.md)
+[![Latest release](https://img.shields.io/github/v/release/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi?include_prereleases)](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/releases)
+[![Issues](https://img.shields.io/github/issues/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi)](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/issues)
+[![Pull requests](https://img.shields.io/github/issues-pr/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi)](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/pulls)
+
 <a id="readme-top"></a>
 # Caesar Cipher with Secret Word
 
@@ -5,17 +14,30 @@ The goal of this project is to build a command-line interface (CLI) application 
 
 For more detail [wiki](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/wiki/Caesar-Cipher-with-Secret-Word#description).
 
-## Versions
+## Table of Contents
 
-    - Java java 21.0.8-tem
-    - Maven 3.9.11
-    - picocli 4.7.6
+- [Requirements](#requirements)
+- [Folder structure](#folder-structure)
+- [Clone repository](#clone-repository)
+- [Compile CLI](#compile-cli)
+- [Run the CLI](#run-the-cli)
+- [Test](#test)
+- [Contributing](#contributing)
+- [Sources](#sources)
+- [License](#license)
+- [Contact](#contact)
+
+## Requirements
+
+    - [Java java 21.0.8-tem](https://adoptium.net/fr/temurin/releases?version=21)
+    - [Maven 3.9.11](https://maven.apache.org/)
+    - [picocli 4.7.6](https://picocli.info/)
 
 ## Folder structure
 
-See the [folder structure](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/blob/8-update-readme/%E2%80%8Efolder_structure.md) documentation.
+See the [folder structure](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/blob/8-update-readme/%E2%80%8Efolder_structure.md) documentation. We base it on the [Java IOs - Practical content template](https://github.com/heig-vd-dai-course/heig-vd-dai-course-java-ios-practical-content-template).
 
-## Clone the project
+## Clone repository
 
 ```
    git clone https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi.git
@@ -23,7 +45,7 @@ See the [folder structure](https://github.com/robielTes/heig-vd-dai-practical-wo
 ```
 
 
-## Compile and run the CLI
+## Compile cli
 
 Compile the project locally using the maven wrapper.
 
@@ -31,7 +53,7 @@ Compile the project locally using the maven wrapper.
 ./mvnw clean package
 ```
 
-## Run the CLI
+## Run the cli
 
 Run the CLI without any arguments:
 
@@ -74,7 +96,7 @@ java -jar target/practical-work-1-bolomey-reynard-tesfazghi-1.0-SNAPSHOT.jar\
 decrypt milk
 ```
 
-### See the results
+### Test
 
 Input file:
 
@@ -97,7 +119,7 @@ $ cat input2.txt
 To live is to suffer, to drink of calamity and drown in anguish, to be tested and to toil, forevermore.
 ```
 
-## Contribute
+## Contributing
 
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
