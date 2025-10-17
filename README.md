@@ -35,7 +35,7 @@ For more detail [wiki](https://github.com/robielTes/heig-vd-dai-practical-work-1
 
 ## Folder structure
 
-See the [folder structure](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/blob/8-update-readme/%E2%80%8Efolder_structure.md) documentation. We base it on the [Java IOs - Practical content template](https://github.com/heig-vd-dai-course/heig-vd-dai-course-java-ios-practical-content-template).
+See the [folder structure](https://github.com/robielTes/heig-vd-dai-practical-work-1-bolomey-reynard-tesfazghi/blob/main/doc/%E2%80%8Efolder_structure.md) documentation. We base it on the [Java IOs - Practical content template](https://github.com/heig-vd-dai-course/heig-vd-dai-course-java-ios-practical-content-template).
 
 ## Clone repository
 
